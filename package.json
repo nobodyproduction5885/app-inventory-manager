@@ -1,0 +1,23 @@
+{
+  "name": "app-inventory-manager",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local photo-first inventory, reconciliation and salvage. No npm runtime dependencies.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.16.0 <25"
+  },
+  "scripts": {
+    "start": "node app/server.mjs",
+    "demo": "node app/server.mjs --demo",
+    "cli": "node app/cli.mjs",
+    "test": "node scripts/test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/qualify.mjs",
+    "accept": "node scripts/accept.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  }
+}

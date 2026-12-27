@@ -1,0 +1,7 @@
+[
+  {
+    "type": "item.create",
+    "item": {"kind":"lot","name":"Practice LEDs","quantity":"10","unit":"each","usage_kind":"consumable","tags":["Electronics","Components"],"condition":"unknown","availability":"unknown"},
+    "reason": "Explicit practice record; not a claim about real owned stock"
+  }
+]

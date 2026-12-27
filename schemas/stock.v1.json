@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "inventory.stock/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "inventory.stock/v1"
+    },
+    "producer": {
+      "const": "Nobodyworld/app-inventory-manager"
+    },
+    "application_version": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "epoch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "demo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "epoch",
+        "revision",
+        "schema_version",
+        "demo"
+      ]
+    },
+    "as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 240
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "partial",
+            "complete-for-declared-scope"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "item_ids": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "maxItems": 2000
+            },
+            "availability": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 240
+            },
+            "includes_merged": {
+              "const": false
+            }
+          },
+          "required": [
+            "item_ids",
+            "availability",
+            "includes_merged"
+          ]
+        },
+        "omission": {
+          "type": "string",
+          "maxLength": 600
+        }
+      },
+      "required": [
+        "kind",
+        "scope",
+        "omission"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "record_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "enum": [
+              "individual",
+              "lot"
+            ]
+          },
+          "type_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "manufacturer": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "unit": {
+            "enum": [
+              "each",
+              "pair",
+              "set",
+              "m",
+              "cm",
+              "mm",
+              "g",
+              "kg",
+              "mg",
+              "ml",
+              "l"
+            ]
+          },
+          "confirmed_quantity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?$",
+            "maxLength": 24
+          },
+          "confirmed_available_quantity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?$",
+            "maxLength": 24
+          },
+          "availability": {
+            "enum": [
+              "unknown",
+              "available",
+              "installed",
+              "reserved",
+              "unavailable"
+            ]
+          },
+          "condition": {
+            "enum": [
+              "unknown",
+              "untested",
+              "working",
+              "damaged",
+              "unusable"
+            ]
+          },
+          "disposition": {
+            "enum": [
+              "owned",
+              "loaned",
+              "lost",
+              "sold",
+              "disposed"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 24,
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "tag_authority": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "specifications": {
+            "type": "object"
+          },
+          "specification_basis": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "last_observation_recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 240
+          },
+          "relationships": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "installed_in": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "derived_from": {
+                "type": "array",
+                "maxItems": 2000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "parent_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "maxLength": 240
+                    }
+                  },
+                  "required": [
+                    "parent_id",
+                    "kind"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "installed_in",
+              "derived_from"
+            ]
+          },
+          "uncertainty": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "maxLength": 240
+            }
+          },
+          "location_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "serial": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "usage_kind": {
+            "enum": [
+              "unspecified",
+              "reusable",
+              "consumable"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "record_revision",
+          "kind",
+          "type_id",
+          "name",
+          "manufacturer",
+          "model",
+          "unit",
+          "confirmed_quantity",
+          "confirmed_available_quantity",
+          "availability",
+          "condition",
+          "disposition",
+          "tags",
+          "tag_authority",
+          "specifications",
+          "specification_basis",
+          "last_observation_recorded_at",
+          "relationships",
+          "uncertainty",
+          "usage_kind"
+        ]
+      }
+    },
+    "identity_aliases": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "old_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "canonical_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        },
+        "required": [
+          "old_id",
+          "canonical_id"
+        ]
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schema",
+    "producer",
+    "application_version",
+    "source",
+    "as_of",
+    "coverage",
+    "items",
+    "identity_aliases",
+    "digest"
+  ]
+}

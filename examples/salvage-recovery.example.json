@@ -1,0 +1,10 @@
+[
+  {
+    "type":"salvage.recover",
+    "donor_id":"REPLACE_WITH_REVIEWED_DONOR_ID",
+    "recovery_id":"REPLACE_WITH_UNIQUE_RECOVERY_ID",
+    "hazards_reviewed":true,
+    "reason":"Replace with your actual recovery observations; not instructions to disassemble",
+    "outputs":[{"candidate_id":"REPLACE_WITH_CANDIDATE_ID","item":{"kind":"individual","name":"Recovered fan","condition":"untested","availability":"unavailable","usage_kind":"unspecified"}}]
+  }
+]
