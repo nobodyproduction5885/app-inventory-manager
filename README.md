@@ -20,6 +20,8 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
+GitHub Actions checks documentation, lints the source, runs the Node tests and builds the application. Browser and device acceptance remain separate.
+
 Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
 
 ```sh
